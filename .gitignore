@@ -11,9 +11,9 @@ venv/
 # Environment
 .env
 
-# Generated lakehouse data (keep structure, ignore data files)
-data/
-!data/.gitkeep
+# Generated lakehouse data (keep root data/ ignored, not docs/data/)
+/data/*
+!/data/.gitkeep
 
 # Spark & Derby logs
 metastore_db/

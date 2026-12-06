@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medallion Lakehouse ETL — Observability &amp; Gold Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="badge-live">MEDALLION LAKEHOUSE</span>
+        <div>
+          <h1>medallion-lakehouse-etl</h1>
+          <p class="subtitle">
+            PySpark &amp; Spark SQL Observability Dashboard &mdash; Bronze &rarr; Silver &rarr; Gold
+          </p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="exported-at" class="meta-pill">Loading metrics&hellip;</span>
+        <a
+          class="btn-github"
+          href="https://github.com/yashsudheerdixit/medallion-lakehouse-etl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Source on GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="Pipeline Summary KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Bronze Ingested Rows</span>
+        <strong id="kpi-bronze" class="kpi-value">&mdash;</strong>
+        <span class="kpi-foot">Raw JSONL + CSV with audit metadata</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Silver Promoted Rows</span>
+        <strong id="kpi-silver" class="kpi-value text-emerald">&mdash;</strong>
+        <span id="kpi-pass-rate" class="kpi-foot">Pass rate: &mdash;</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Quarantined Records</span>
+        <strong id="kpi-quarantine" class="kpi-value text-amber">&mdash;</strong>
+        <span class="kpi-foot">Tagged with explicit <code>error_reason</code></span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Gold Fact Orders</span>
+        <strong id="kpi-gold-orders" class="kpi-value text-sky">&mdash;</strong>
+        <span class="kpi-foot">100% Star Schema FK integrity</span>
+      </article>
+    </section>
+
+    <!-- Medallion Architecture Flow -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Medallion Storage Flow</h2>
+          <p class="panel-subtitle">Cumulative Parquet table counts across all 3 batch dates (2026-12-01 to 2026-12-03)</p>
+        </div>
+      </div>
+      <div class="medallion-flow">
+        <div class="zone-card zone-bronze">
+          <div class="zone-title">Bronze Zone</div>
+          <ul id="list-bronze" class="zone-list"></ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="zone-card zone-silver">
+          <div class="zone-title">Silver Zone (Clean)</div>
+          <ul id="list-silver" class="zone-list"></ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="zone-card zone-quarantine">
+          <div class="zone-title">Quarantine Zone</div>
+          <ul id="list-quarantine" class="zone-list"></ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+        <div class="zone-card zone-gold">
+          <div class="zone-title">Gold Star Schema &amp; Marts</div>
+          <ul id="list-gold" class="zone-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Daily Revenue &amp; Order Volume</h2>
+            <p class="panel-subtitle">From <code>gold/mart_daily_revenue</code></p>
+          </div>
+          <select id="currency-filter" class="select-input" aria-label="Filter by currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="ALL">All Currencies</option>
+          </select>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="revenue-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Quarantine Error Breakdown</h2>
+            <p class="panel-subtitle">From <code>quarantine/*</code> grouped by <code>error_reason</code></p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="quarantine-chart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Data Quality Summary Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Data Quality Summary Mart</h2>
+          <p class="panel-subtitle">Output of <code>sql/mart_data_quality_summary.sql</code></p>
+        </div>
+        <select id="entity-filter" class="select-input" aria-label="Filter by entity">
+          <option value="ALL">All Entities</option>
+          <option value="orders">orders</option>
+          <option value="customers">customers</option>
+          <option value="products">products</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Batch Date</th>
+              <th>Entity</th>
+              <th class="num">Bronze</th>
+              <th class="num">Silver</th>
+              <th class="num">Quarantine</th>
+              <th class="num">Dedup Filtered</th>
+              <th class="num">Pass Rate</th>
+              <th>Top Error Reason</th>
+            </tr>
+          </thead>
+          <tbody id="dq-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SCD Type 2 Sample Explorer -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>SCD Type 2 Customer History (Sample)</h2>
+          <p class="panel-subtitle">
+            Multi-version records from <code>gold/dim_customers</code> generated by <code>sql/dim_customers_scd2.sql</code>
+          </p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Email</th>
+              <th>Country</th>
+              <th>Segment</th>
+              <th>Effective From</th>
+              <th>Effective To</th>
+              <th>Current?</th>
+              <th>Batch</th>
+            </tr>
+          </thead>
+          <tbody id="scd2-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Generated from persisted PySpark Parquet outputs via <code>python -m src.export_dashboard_data</code>.
+        Supports Local Filesystem &amp; Azure ADLS Gen2 (<code>abfss://</code>).
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

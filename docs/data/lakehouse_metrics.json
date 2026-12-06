@@ -1,0 +1,846 @@
+{
+  "exported_at": "2026-12-06T10:34:36.582193+00:00",
+  "layer_counts": {
+    "bronze": {
+      "customers": 2700,
+      "products": 583,
+      "orders": 10732
+    },
+    "silver": {
+      "customers": 2466,
+      "products": 550,
+      "orders": 10039
+    },
+    "quarantine": {
+      "customers": 100,
+      "products": 33,
+      "orders": 554
+    },
+    "gold": {
+      "dim_customers": 2466,
+      "dim_products": 550,
+      "fact_orders": 10039,
+      "mart_daily_revenue": 48,
+      "mart_data_quality_summary": 9
+    }
+  },
+  "data_quality_summary": [
+    {
+      "batch_date": "2026-12-01",
+      "entity": "customers",
+      "bronze_rows": 1620,
+      "silver_rows": 1500,
+      "quarantine_rows": 60,
+      "dedup_filtered_rows": 60,
+      "pass_rate_pct": 92.59,
+      "quarantine_rate_pct": 3.7,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-01",
+      "entity": "orders",
+      "bronze_rows": 3469,
+      "silver_rows": 3245,
+      "quarantine_rows": 179,
+      "dedup_filtered_rows": 45,
+      "pass_rate_pct": 93.54,
+      "quarantine_rate_pct": 5.16,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-01",
+      "entity": "products",
+      "bronze_rows": 371,
+      "silver_rows": 350,
+      "quarantine_rows": 21,
+      "dedup_filtered_rows": 0,
+      "pass_rate_pct": 94.34,
+      "quarantine_rate_pct": 5.66,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-02",
+      "entity": "customers",
+      "bronze_rows": 540,
+      "silver_rows": 475,
+      "quarantine_rows": 20,
+      "dedup_filtered_rows": 45,
+      "pass_rate_pct": 87.96,
+      "quarantine_rate_pct": 3.7,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-02",
+      "entity": "orders",
+      "bronze_rows": 3577,
+      "silver_rows": 3346,
+      "quarantine_rows": 185,
+      "dedup_filtered_rows": 46,
+      "pass_rate_pct": 93.54,
+      "quarantine_rate_pct": 5.17,
+      "top_error_reason": "MISSING_PRIMARY_KEY"
+    },
+    {
+      "batch_date": "2026-12-02",
+      "entity": "products",
+      "bronze_rows": 106,
+      "silver_rows": 100,
+      "quarantine_rows": 6,
+      "dedup_filtered_rows": 0,
+      "pass_rate_pct": 94.34,
+      "quarantine_rate_pct": 5.66,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-03",
+      "entity": "customers",
+      "bronze_rows": 540,
+      "silver_rows": 491,
+      "quarantine_rows": 20,
+      "dedup_filtered_rows": 29,
+      "pass_rate_pct": 90.93,
+      "quarantine_rate_pct": 3.7,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    },
+    {
+      "batch_date": "2026-12-03",
+      "entity": "orders",
+      "bronze_rows": 3686,
+      "silver_rows": 3448,
+      "quarantine_rows": 190,
+      "dedup_filtered_rows": 48,
+      "pass_rate_pct": 93.54,
+      "quarantine_rate_pct": 5.15,
+      "top_error_reason": "INVALID_UNIT_PRICE"
+    },
+    {
+      "batch_date": "2026-12-03",
+      "entity": "products",
+      "bronze_rows": 106,
+      "silver_rows": 100,
+      "quarantine_rows": 6,
+      "dedup_filtered_rows": 0,
+      "pass_rate_pct": 94.34,
+      "quarantine_rate_pct": 5.66,
+      "top_error_reason": "INVALID_TIMESTAMP"
+    }
+  ],
+  "daily_revenue": [
+    {
+      "order_date": "2026-12-01",
+      "currency": "CAD",
+      "order_status": "completed",
+      "total_orders": 202,
+      "unique_customers": 189,
+      "total_units": 628,
+      "gross_revenue": 140002.96,
+      "avg_order_value": 693.08
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "CAD",
+      "order_status": "cancelled",
+      "total_orders": 119,
+      "unique_customers": 115,
+      "total_units": 310,
+      "gross_revenue": 76826.71,
+      "avg_order_value": 645.6
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "CAD",
+      "order_status": "pending",
+      "total_orders": 96,
+      "unique_customers": 94,
+      "total_units": 281,
+      "gross_revenue": 72949.57,
+      "avg_order_value": 759.89
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "CAD",
+      "order_status": "shipped",
+      "total_orders": 84,
+      "unique_customers": 83,
+      "total_units": 267,
+      "gross_revenue": 52378.65,
+      "avg_order_value": 623.56
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "EUR",
+      "order_status": "completed",
+      "total_orders": 451,
+      "unique_customers": 387,
+      "total_units": 1362,
+      "gross_revenue": 327736.69,
+      "avg_order_value": 726.69
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "EUR",
+      "order_status": "shipped",
+      "total_orders": 233,
+      "unique_customers": 219,
+      "total_units": 742,
+      "gross_revenue": 168294.47,
+      "avg_order_value": 722.29
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "EUR",
+      "order_status": "pending",
+      "total_orders": 231,
+      "unique_customers": 215,
+      "total_units": 682,
+      "gross_revenue": 162317.35,
+      "avg_order_value": 702.67
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "EUR",
+      "order_status": "cancelled",
+      "total_orders": 229,
+      "unique_customers": 209,
+      "total_units": 721,
+      "gross_revenue": 153987.36,
+      "avg_order_value": 672.43
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "GBP",
+      "order_status": "completed",
+      "total_orders": 209,
+      "unique_customers": 191,
+      "total_units": 612,
+      "gross_revenue": 138415.56,
+      "avg_order_value": 662.28
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "GBP",
+      "order_status": "pending",
+      "total_orders": 97,
+      "unique_customers": 96,
+      "total_units": 293,
+      "gross_revenue": 76792.37,
+      "avg_order_value": 791.67
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "GBP",
+      "order_status": "shipped",
+      "total_orders": 98,
+      "unique_customers": 95,
+      "total_units": 317,
+      "gross_revenue": 72060.46,
+      "avg_order_value": 735.31
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "GBP",
+      "order_status": "cancelled",
+      "total_orders": 91,
+      "unique_customers": 87,
+      "total_units": 282,
+      "gross_revenue": 71414.29,
+      "avg_order_value": 784.77
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "USD",
+      "order_status": "completed",
+      "total_orders": 479,
+      "unique_customers": 406,
+      "total_units": 1379,
+      "gross_revenue": 295606.9,
+      "avg_order_value": 617.13
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "USD",
+      "order_status": "shipped",
+      "total_orders": 229,
+      "unique_customers": 212,
+      "total_units": 641,
+      "gross_revenue": 150786.91,
+      "avg_order_value": 658.46
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "USD",
+      "order_status": "pending",
+      "total_orders": 212,
+      "unique_customers": 194,
+      "total_units": 616,
+      "gross_revenue": 137162.14,
+      "avg_order_value": 646.99
+    },
+    {
+      "order_date": "2026-12-01",
+      "currency": "USD",
+      "order_status": "cancelled",
+      "total_orders": 185,
+      "unique_customers": 176,
+      "total_units": 577,
+      "gross_revenue": 131604.93,
+      "avg_order_value": 711.38
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "CAD",
+      "order_status": "completed",
+      "total_orders": 207,
+      "unique_customers": 197,
+      "total_units": 605,
+      "gross_revenue": 138370.67,
+      "avg_order_value": 668.46
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "CAD",
+      "order_status": "shipped",
+      "total_orders": 116,
+      "unique_customers": 110,
+      "total_units": 330,
+      "gross_revenue": 77784.2,
+      "avg_order_value": 670.55
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "CAD",
+      "order_status": "pending",
+      "total_orders": 106,
+      "unique_customers": 103,
+      "total_units": 300,
+      "gross_revenue": 70916.56,
+      "avg_order_value": 669.02
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "CAD",
+      "order_status": "cancelled",
+      "total_orders": 107,
+      "unique_customers": 105,
+      "total_units": 294,
+      "gross_revenue": 68270.63,
+      "avg_order_value": 638.04
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "EUR",
+      "order_status": "completed",
+      "total_orders": 459,
+      "unique_customers": 408,
+      "total_units": 1363,
+      "gross_revenue": 310255.84,
+      "avg_order_value": 675.94
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "EUR",
+      "order_status": "cancelled",
+      "total_orders": 216,
+      "unique_customers": 205,
+      "total_units": 686,
+      "gross_revenue": 146310.08,
+      "avg_order_value": 677.36
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "EUR",
+      "order_status": "shipped",
+      "total_orders": 208,
+      "unique_customers": 199,
+      "total_units": 608,
+      "gross_revenue": 140169.69,
+      "avg_order_value": 673.89
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "EUR",
+      "order_status": "pending",
+      "total_orders": 218,
+      "unique_customers": 214,
+      "total_units": 671,
+      "gross_revenue": 138017.54,
+      "avg_order_value": 633.11
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "GBP",
+      "order_status": "completed",
+      "total_orders": 235,
+      "unique_customers": 224,
+      "total_units": 732,
+      "gross_revenue": 168359.82,
+      "avg_order_value": 716.42
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "GBP",
+      "order_status": "cancelled",
+      "total_orders": 118,
+      "unique_customers": 116,
+      "total_units": 361,
+      "gross_revenue": 80054.89,
+      "avg_order_value": 678.43
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "GBP",
+      "order_status": "shipped",
+      "total_orders": 97,
+      "unique_customers": 95,
+      "total_units": 303,
+      "gross_revenue": 69308.0,
+      "avg_order_value": 714.52
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "GBP",
+      "order_status": "pending",
+      "total_orders": 96,
+      "unique_customers": 93,
+      "total_units": 281,
+      "gross_revenue": 61342.37,
+      "avg_order_value": 638.98
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "USD",
+      "order_status": "completed",
+      "total_orders": 484,
+      "unique_customers": 429,
+      "total_units": 1496,
+      "gross_revenue": 327942.9,
+      "avg_order_value": 677.57
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "USD",
+      "order_status": "shipped",
+      "total_orders": 231,
+      "unique_customers": 221,
+      "total_units": 705,
+      "gross_revenue": 166218.05,
+      "avg_order_value": 719.56
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "USD",
+      "order_status": "pending",
+      "total_orders": 229,
+      "unique_customers": 216,
+      "total_units": 685,
+      "gross_revenue": 151711.72,
+      "avg_order_value": 662.5
+    },
+    {
+      "order_date": "2026-12-02",
+      "currency": "USD",
+      "order_status": "cancelled",
+      "total_orders": 219,
+      "unique_customers": 206,
+      "total_units": 634,
+      "gross_revenue": 139780.64,
+      "avg_order_value": 638.27
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "CAD",
+      "order_status": "completed",
+      "total_orders": 232,
+      "unique_customers": 219,
+      "total_units": 720,
+      "gross_revenue": 163458.29,
+      "avg_order_value": 704.56
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "CAD",
+      "order_status": "cancelled",
+      "total_orders": 122,
+      "unique_customers": 118,
+      "total_units": 374,
+      "gross_revenue": 87936.82,
+      "avg_order_value": 720.79
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "CAD",
+      "order_status": "pending",
+      "total_orders": 96,
+      "unique_customers": 93,
+      "total_units": 278,
+      "gross_revenue": 68254.08,
+      "avg_order_value": 710.98
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "CAD",
+      "order_status": "shipped",
+      "total_orders": 106,
+      "unique_customers": 105,
+      "total_units": 300,
+      "gross_revenue": 63754.49,
+      "avg_order_value": 601.46
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "EUR",
+      "order_status": "completed",
+      "total_orders": 458,
+      "unique_customers": 409,
+      "total_units": 1336,
+      "gross_revenue": 303426.17,
+      "avg_order_value": 662.5
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "EUR",
+      "order_status": "pending",
+      "total_orders": 240,
+      "unique_customers": 230,
+      "total_units": 730,
+      "gross_revenue": 168684.11,
+      "avg_order_value": 702.85
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "EUR",
+      "order_status": "cancelled",
+      "total_orders": 239,
+      "unique_customers": 228,
+      "total_units": 694,
+      "gross_revenue": 154925.45,
+      "avg_order_value": 648.22
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "EUR",
+      "order_status": "shipped",
+      "total_orders": 218,
+      "unique_customers": 209,
+      "total_units": 659,
+      "gross_revenue": 143879.8,
+      "avg_order_value": 660.0
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "GBP",
+      "order_status": "completed",
+      "total_orders": 210,
+      "unique_customers": 200,
+      "total_units": 617,
+      "gross_revenue": 125348.34,
+      "avg_order_value": 596.9
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "GBP",
+      "order_status": "shipped",
+      "total_orders": 114,
+      "unique_customers": 111,
+      "total_units": 366,
+      "gross_revenue": 83761.16,
+      "avg_order_value": 734.75
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "GBP",
+      "order_status": "cancelled",
+      "total_orders": 125,
+      "unique_customers": 120,
+      "total_units": 347,
+      "gross_revenue": 77421.96,
+      "avg_order_value": 619.38
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "GBP",
+      "order_status": "pending",
+      "total_orders": 113,
+      "unique_customers": 106,
+      "total_units": 330,
+      "gross_revenue": 77361.08,
+      "avg_order_value": 684.61
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "USD",
+      "order_status": "completed",
+      "total_orders": 474,
+      "unique_customers": 426,
+      "total_units": 1402,
+      "gross_revenue": 302215.39,
+      "avg_order_value": 637.59
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "USD",
+      "order_status": "shipped",
+      "total_orders": 254,
+      "unique_customers": 237,
+      "total_units": 768,
+      "gross_revenue": 183193.29,
+      "avg_order_value": 721.23
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "USD",
+      "order_status": "pending",
+      "total_orders": 243,
+      "unique_customers": 229,
+      "total_units": 694,
+      "gross_revenue": 161310.79,
+      "avg_order_value": 663.83
+    },
+    {
+      "order_date": "2026-12-03",
+      "currency": "USD",
+      "order_status": "cancelled",
+      "total_orders": 204,
+      "unique_customers": 196,
+      "total_units": 597,
+      "gross_revenue": 140275.34,
+      "avg_order_value": 687.62
+    }
+  ],
+  "quarantine_breakdown": [
+    {
+      "entity": "customers",
+      "error_reason": "INVALID_TIMESTAMP",
+      "count": 50
+    },
+    {
+      "entity": "customers",
+      "error_reason": "MISSING_PRIMARY_KEY",
+      "count": 50
+    },
+    {
+      "entity": "products",
+      "error_reason": "INVALID_TIMESTAMP",
+      "count": 11
+    },
+    {
+      "entity": "products",
+      "error_reason": "INVALID_UNIT_PRICE",
+      "count": 11
+    },
+    {
+      "entity": "products",
+      "error_reason": "MISSING_PRIMARY_KEY",
+      "count": 11
+    },
+    {
+      "entity": "orders",
+      "error_reason": "MISSING_PRIMARY_KEY",
+      "count": 140
+    },
+    {
+      "entity": "orders",
+      "error_reason": "INVALID_UNIT_PRICE",
+      "count": 139
+    },
+    {
+      "entity": "orders",
+      "error_reason": "INVALID_TIMESTAMP",
+      "count": 138
+    },
+    {
+      "entity": "orders",
+      "error_reason": "ORPHANED_CUSTOMER_ID",
+      "count": 137
+    }
+  ],
+  "payment_mix": [
+    {
+      "payment_method": "card",
+      "orders": 2694,
+      "total_amount": 1775551.7
+    },
+    {
+      "payment_method": "apple_pay",
+      "orders": 2531,
+      "total_amount": 1736695.03
+    },
+    {
+      "payment_method": "paypal",
+      "orders": 2473,
+      "total_amount": 1678079.94
+    },
+    {
+      "payment_method": "bank_transfer",
+      "orders": 2341,
+      "total_amount": 1598030.81
+    }
+  ],
+  "scd2_samples": [
+    {
+      "customer_id": "CUST-00048",
+      "full_name": "Customer 00048",
+      "email": "cust-00048@example.com",
+      "country": "IN",
+      "segment": "SMB",
+      "effective_from": "2026-12-02T01:46:10",
+      "effective_to": "2026-12-02T22:43:36",
+      "is_current": false,
+      "source_batch_date": "2026-12-01"
+    },
+    {
+      "customer_id": "CUST-00048",
+      "full_name": "Customer 00048",
+      "email": "cust-00048+updated1@example.com",
+      "country": "IN",
+      "segment": "Enterprise",
+      "effective_from": "2026-12-02T22:43:36",
+      "effective_to": "2026-12-03T09:32:22",
+      "is_current": false,
+      "source_batch_date": "2026-12-02"
+    },
+    {
+      "customer_id": "CUST-00048",
+      "full_name": "Customer 00048",
+      "email": "cust-00048+updated2@example.com",
+      "country": "DE",
+      "segment": "Enterprise",
+      "effective_from": "2026-12-03T09:32:22",
+      "effective_to": null,
+      "is_current": true,
+      "source_batch_date": "2026-12-03"
+    },
+    {
+      "customer_id": "CUST-00139",
+      "full_name": "Customer 00139",
+      "email": "cust-00139@example.com",
+      "country": "US",
+      "segment": "VIP",
+      "effective_from": "2026-12-01T09:18:40",
+      "effective_to": "2026-12-02T22:14:42",
+      "is_current": false,
+      "source_batch_date": "2026-12-01"
+    },
+    {
+      "customer_id": "CUST-00139",
+      "full_name": "Customer 00139",
+      "email": "cust-00139+updated1@example.com",
+      "country": "US",
+      "segment": "Enterprise",
+      "effective_from": "2026-12-02T22:14:42",
+      "effective_to": "2026-12-03T08:19:05",
+      "is_current": false,
+      "source_batch_date": "2026-12-02"
+    },
+    {
+      "customer_id": "CUST-00139",
+      "full_name": "Customer 00139",
+      "email": "cust-00139+updated2@example.com",
+      "country": "DE",
+      "segment": "SMB",
+      "effective_from": "2026-12-03T08:19:05",
+      "effective_to": null,
+      "is_current": true,
+      "source_batch_date": "2026-12-03"
+    },
+    {
+      "customer_id": "CUST-00146",
+      "full_name": "Customer 00146",
+      "email": "cust-00146@example.com",
+      "country": "US",
+      "segment": "VIP",
+      "effective_from": "2026-12-01T23:52:36",
+      "effective_to": "2026-12-02T21:47:51",
+      "is_current": false,
+      "source_batch_date": "2026-12-01"
+    },
+    {
+      "customer_id": "CUST-00146",
+      "full_name": "Customer 00146",
+      "email": "cust-00146+updated1@example.com",
+      "country": "DE",
+      "segment": "VIP",
+      "effective_from": "2026-12-02T21:47:51",
+      "effective_to": "2026-12-03T05:59:40",
+      "is_current": false,
+      "source_batch_date": "2026-12-02"
+    },
+    {
+      "customer_id": "CUST-00146",
+      "full_name": "Customer 00146",
+      "email": "cust-00146+updated2@example.com",
+      "country": "UK",
+      "segment": "SMB",
+      "effective_from": "2026-12-03T05:59:40",
+      "effective_to": null,
+      "is_current": true,
+      "source_batch_date": "2026-12-03"
+    },
+    {
+      "customer_id": "CUST-00217",
+      "full_name": "Customer 00217",
+      "email": "cust-00217@example.com",
+      "country": "UK",
+      "segment": "Consumer",
+      "effective_from": "2026-12-01T15:18:47",
+      "effective_to": "2026-12-02T22:19:36",
+      "is_current": false,
+      "source_batch_date": "2026-12-01"
+    },
+    {
+      "customer_id": "CUST-00217",
+      "full_name": "Customer 00217",
+      "email": "cust-00217+updated1@example.com",
+      "country": "UK",
+      "segment": "SMB",
+      "effective_from": "2026-12-02T22:19:36",
+      "effective_to": "2026-12-03T18:37:12",
+      "is_current": false,
+      "source_batch_date": "2026-12-02"
+    },
+    {
+      "customer_id": "CUST-00217",
+      "full_name": "Customer 00217",
+      "email": "cust-00217+updated2@example.com",
+      "country": "UK",
+      "segment": "SMB",
+      "effective_from": "2026-12-03T18:37:12",
+      "effective_to": null,
+      "is_current": true,
+      "source_batch_date": "2026-12-03"
+    },
+    {
+      "customer_id": "CUST-00480",
+      "full_name": "Customer 00480",
+      "email": "cust-00480@example.com",
+      "country": "US",
+      "segment": "Consumer",
+      "effective_from": "2026-12-01T18:24:49",
+      "effective_to": "2026-12-02T14:25:29",
+      "is_current": false,
+      "source_batch_date": "2026-12-01"
+    },
+    {
+      "customer_id": "CUST-00480",
+      "full_name": "Customer 00480",
+      "email": "cust-00480+updated1@example.com",
+      "country": "IN",
+      "segment": "SMB",
+      "effective_from": "2026-12-02T14:25:29",
+      "effective_to": "2026-12-03T12:34:31",
+      "is_current": false,
+      "source_batch_date": "2026-12-02"
+    },
+    {
+      "customer_id": "CUST-00480",
+      "full_name": "Customer 00480",
+      "email": "cust-00480+updated2@example.com",
+      "country": "CA",
+      "segment": "Enterprise",
+      "effective_from": "2026-12-03T12:34:31",
+      "effective_to": null,
+      "is_current": true,
+      "source_batch_date": "2026-12-03"
+    }
+  ]
+}
