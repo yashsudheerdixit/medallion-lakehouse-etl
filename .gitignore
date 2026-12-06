@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+
+# Generated lakehouse data (keep structure, ignore data files)
+data/
+!data/.gitkeep
+
+# Spark & Derby logs
+metastore_db/
+derby.log
+spark-warehouse/
+*.crc

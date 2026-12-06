@@ -1,0 +1,43 @@
+[project]
+name = "medallion-lakehouse-etl"
+version = "0.1.0"
+description = "Production-style Bronze -> Silver -> Gold Medallion Lakehouse ETL pipeline using PySpark and Spark SQL."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "pyspark>=3.5.0,<4.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501", # handled by formatter / readability for SQL strings
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
