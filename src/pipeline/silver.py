@@ -179,34 +179,40 @@ def _write_silver_and_quarantine(
     entity: str,
     batch_date: str,
 ) -> tuple[int, int]:
-    silver_count = silver_df.count()
-    quarantine_count = quarantine_df.count()
+    silver_cached = silver_df.persist()
+    quarantine_cached = quarantine_df.persist()
+    try:
+        silver_count = silver_cached.count()
+        quarantine_count = quarantine_cached.count()
 
-    silver_path = config.silver_path(entity)
-    if silver_count > 0:
-        write_table(
-            silver_df,
-            path=silver_path,
-            table_format=config.table_format,
-            partition_by="batch_date",
-            mode="overwrite",
-        )
-    else:
-        clear_partition_if_exists(spark, silver_path, "batch_date", batch_date)
+        silver_path = config.silver_path(entity)
+        if silver_count > 0:
+            write_table(
+                silver_cached,
+                path=silver_path,
+                table_format=config.table_format,
+                partition_by="batch_date",
+                mode="overwrite",
+            )
+        else:
+            clear_partition_if_exists(spark, silver_path, "batch_date", batch_date)
 
-    quarantine_path = config.quarantine_path(entity)
-    if quarantine_count > 0:
-        write_table(
-            quarantine_df,
-            path=quarantine_path,
-            table_format=config.table_format,
-            partition_by="batch_date",
-            mode="overwrite",
-        )
-    else:
-        clear_partition_if_exists(spark, quarantine_path, "batch_date", batch_date)
+        quarantine_path = config.quarantine_path(entity)
+        if quarantine_count > 0:
+            write_table(
+                quarantine_cached,
+                path=quarantine_path,
+                table_format=config.table_format,
+                partition_by="batch_date",
+                mode="overwrite",
+            )
+        else:
+            clear_partition_if_exists(spark, quarantine_path, "batch_date", batch_date)
 
-    return silver_count, quarantine_count
+        return silver_count, quarantine_count
+    finally:
+        silver_cached.unpersist()
+        quarantine_cached.unpersist()
 
 
 def process_customers(
@@ -216,7 +222,6 @@ def process_customers(
 ) -> SilverEntityMetrics:
     """Clean, validate, deduplicate, and split customers into Silver and Quarantine."""
     bronze_df = _read_bronze_batch(spark, config, "customers", batch_date)
-    bronze_count = bronze_df.count()
     has_corrupt = "_corrupt_record" in bronze_df.columns
 
     staged = (
@@ -244,44 +249,48 @@ def process_customers(
         ],
         has_corrupt_col=has_corrupt,
     )
-    flagged = staged.withColumn("error_reason", error_reason)
+    flagged = staged.withColumn("error_reason", error_reason).persist()
+    try:
+        bronze_count = flagged.count()
 
-    quarantine_df = flagged.filter(F.length(F.col("error_reason")) > 0).select(
-        "customer_id",
-        "full_name",
-        "email",
-        "country",
-        "segment",
-        "updated_at_raw",
-        "error_reason",
-        "_ingested_at",
-        "_source_file",
-        "batch_date",
-    )
+        quarantine_df = flagged.filter(F.length(F.col("error_reason")) > 0).select(
+            "customer_id",
+            "full_name",
+            "email",
+            "country",
+            "segment",
+            "updated_at_raw",
+            "error_reason",
+            "_ingested_at",
+            "_source_file",
+            "batch_date",
+        )
 
-    valid_candidates = flagged.filter(F.length(F.col("error_reason")) == 0).drop(
-        "error_reason", "updated_at_raw", "_batch_date"
-    )
-    valid_count = valid_candidates.count()
+        valid_candidates = flagged.filter(F.length(F.col("error_reason")) == 0).drop(
+            "error_reason", "updated_at_raw", "_batch_date"
+        )
+        valid_count = valid_candidates.count()
 
-    deduped = _deduplicate_sql(
-        spark,
-        valid_candidates,
-        view_name="valid_customers_stage",
-        pk_col="customer_id",
-        ts_col="updated_at",
-    )
-    silver_df = _project_schema(deduped, CUSTOMERS_SILVER_SCHEMA)
+        deduped = _deduplicate_sql(
+            spark,
+            valid_candidates,
+            view_name="valid_customers_stage",
+            pk_col="customer_id",
+            ts_col="updated_at",
+        )
+        silver_df = _project_schema(deduped, CUSTOMERS_SILVER_SCHEMA)
 
-    silver_count, quarantine_count = _write_silver_and_quarantine(
-        spark, config, silver_df, quarantine_df, "customers", batch_date
-    )
-    return SilverEntityMetrics(
-        bronze_rows=bronze_count,
-        silver_rows=silver_count,
-        quarantine_rows=quarantine_count,
-        dedup_dropped_rows=max(valid_count - silver_count, 0),
-    )
+        silver_count, quarantine_count = _write_silver_and_quarantine(
+            spark, config, silver_df, quarantine_df, "customers", batch_date
+        )
+        return SilverEntityMetrics(
+            bronze_rows=bronze_count,
+            silver_rows=silver_count,
+            quarantine_rows=quarantine_count,
+            dedup_dropped_rows=max(valid_count - silver_count, 0),
+        )
+    finally:
+        flagged.unpersist()
 
 
 def process_products(
@@ -291,7 +300,6 @@ def process_products(
 ) -> SilverEntityMetrics:
     """Clean, validate, deduplicate, and split products into Silver and Quarantine."""
     bronze_df = _read_bronze_batch(spark, config, "products", batch_date)
-    bronze_count = bronze_df.count()
     has_corrupt = "_corrupt_record" in bronze_df.columns
 
     staged = (
@@ -317,44 +325,48 @@ def process_products(
         ],
         has_corrupt_col=has_corrupt,
     )
-    flagged = staged.withColumn("error_reason", error_reason)
+    flagged = staged.withColumn("error_reason", error_reason).persist()
+    try:
+        bronze_count = flagged.count()
 
-    quarantine_df = flagged.filter(F.length(F.col("error_reason")) > 0).select(
-        "product_id",
-        "product_name",
-        "category",
-        "unit_price_raw",
-        "currency",
-        "updated_at_raw",
-        "error_reason",
-        "_ingested_at",
-        "_source_file",
-        "batch_date",
-    )
+        quarantine_df = flagged.filter(F.length(F.col("error_reason")) > 0).select(
+            "product_id",
+            "product_name",
+            "category",
+            "unit_price_raw",
+            "currency",
+            "updated_at_raw",
+            "error_reason",
+            "_ingested_at",
+            "_source_file",
+            "batch_date",
+        )
 
-    valid_candidates = flagged.filter(F.length(F.col("error_reason")) == 0).drop(
-        "error_reason", "unit_price_raw", "updated_at_raw", "_batch_date"
-    )
-    valid_count = valid_candidates.count()
+        valid_candidates = flagged.filter(F.length(F.col("error_reason")) == 0).drop(
+            "error_reason", "unit_price_raw", "updated_at_raw", "_batch_date"
+        )
+        valid_count = valid_candidates.count()
 
-    deduped = _deduplicate_sql(
-        spark,
-        valid_candidates,
-        view_name="valid_products_stage",
-        pk_col="product_id",
-        ts_col="updated_at",
-    )
-    silver_df = _project_schema(deduped, PRODUCTS_SILVER_SCHEMA)
+        deduped = _deduplicate_sql(
+            spark,
+            valid_candidates,
+            view_name="valid_products_stage",
+            pk_col="product_id",
+            ts_col="updated_at",
+        )
+        silver_df = _project_schema(deduped, PRODUCTS_SILVER_SCHEMA)
 
-    silver_count, quarantine_count = _write_silver_and_quarantine(
-        spark, config, silver_df, quarantine_df, "products", batch_date
-    )
-    return SilverEntityMetrics(
-        bronze_rows=bronze_count,
-        silver_rows=silver_count,
-        quarantine_rows=quarantine_count,
-        dedup_dropped_rows=max(valid_count - silver_count, 0),
-    )
+        silver_count, quarantine_count = _write_silver_and_quarantine(
+            spark, config, silver_df, quarantine_df, "products", batch_date
+        )
+        return SilverEntityMetrics(
+            bronze_rows=bronze_count,
+            silver_rows=silver_count,
+            quarantine_rows=quarantine_count,
+            dedup_dropped_rows=max(valid_count - silver_count, 0),
+        )
+    finally:
+        flagged.unpersist()
 
 
 def _load_valid_dimension_keys(
@@ -382,7 +394,6 @@ def process_orders(
 ) -> SilverEntityMetrics:
     """Clean, validate, deduplicate, check referential integrity, and split orders."""
     bronze_df = _read_bronze_batch(spark, config, "orders", batch_date)
-    bronze_count = bronze_df.count()
     has_corrupt = "_corrupt_record" in bronze_df.columns
 
     staged = (
@@ -417,77 +428,86 @@ def process_orders(
         ],
         has_corrupt_col=has_corrupt,
     )
-    flagged_stage1 = staged.withColumn("error_reason", stage1_error)
+    flagged_stage1 = staged.withColumn("error_reason", stage1_error).persist()
+    deduped: DataFrame | None = None
+    try:
+        bronze_count = flagged_stage1.count()
 
-    quarantine_cols = [
-        "order_id",
-        "customer_id",
-        "product_id",
-        "quantity_raw",
-        "unit_price_raw",
-        "currency",
-        "order_status",
-        "payment_method",
-        "order_timestamp_raw",
-        "error_reason",
-        "_ingested_at",
-        "_source_file",
-        "batch_date",
-    ]
-    quarantine_stage1 = flagged_stage1.filter(F.length(F.col("error_reason")) > 0).select(
-        *quarantine_cols
-    )
-
-    stage1_valid = flagged_stage1.filter(F.length(F.col("error_reason")) == 0).drop(
-        "error_reason", "_batch_date"
-    )
-    valid_before_dedup = stage1_valid.count()
-
-    deduped = _deduplicate_sql(
-        spark,
-        stage1_valid,
-        view_name="valid_orders_stage",
-        pk_col="order_id",
-        ts_col="order_timestamp",
-    )
-    after_dedup_count = deduped.count()
-
-    # Referential integrity validation against cumulative Silver customers & products
-    valid_customers = _load_valid_dimension_keys(
-        spark, config, "customers", "customer_id", batch_date
-    ).withColumn("_cust_exists", F.lit(True))
-    valid_products = _load_valid_dimension_keys(
-        spark, config, "products", "product_id", batch_date
-    ).withColumn("_prod_exists", F.lit(True))
-
-    checked = (
-        deduped.join(valid_customers, on="customer_id", how="left")
-        .join(valid_products, on="product_id", how="left")
-        .withColumn(
+        quarantine_cols = [
+            "order_id",
+            "customer_id",
+            "product_id",
+            "quantity_raw",
+            "unit_price_raw",
+            "currency",
+            "order_status",
+            "payment_method",
+            "order_timestamp_raw",
             "error_reason",
-            F.concat_ws(
-                "; ",
-                F.when(F.col("_cust_exists").isNull(), F.lit("ORPHANED_CUSTOMER_ID")),
-                F.when(F.col("_prod_exists").isNull(), F.lit("ORPHANED_PRODUCT_ID")),
-            ),
+            "_ingested_at",
+            "_source_file",
+            "batch_date",
+        ]
+        quarantine_stage1 = flagged_stage1.filter(F.length(F.col("error_reason")) > 0).select(
+            *quarantine_cols
         )
-    )
 
-    quarantine_stage2 = checked.filter(F.length(F.col("error_reason")) > 0).select(*quarantine_cols)
-    quarantine_df = quarantine_stage1.unionByName(quarantine_stage2)
+        stage1_valid = flagged_stage1.filter(F.length(F.col("error_reason")) == 0).drop(
+            "error_reason", "_batch_date"
+        )
+        valid_before_dedup = stage1_valid.count()
 
-    silver_candidates = checked.filter(F.length(F.col("error_reason")) == 0)
-    silver_df = _project_schema(silver_candidates, ORDERS_SILVER_SCHEMA)
+        deduped = _deduplicate_sql(
+            spark,
+            stage1_valid,
+            view_name="valid_orders_stage",
+            pk_col="order_id",
+            ts_col="order_timestamp",
+        ).persist()
+        after_dedup_count = deduped.count()
 
-    silver_count, quarantine_count = _write_silver_and_quarantine(
-        spark, config, silver_df, quarantine_df, "orders", batch_date
-    )
-    return SilverEntityMetrics(
-        bronze_rows=bronze_count,
-        silver_rows=silver_count,
-        quarantine_rows=quarantine_count,
-        dedup_dropped_rows=max(valid_before_dedup - after_dedup_count, 0),
-    )
+        # Referential integrity validation against cumulative Silver customers & products
+        valid_customers = _load_valid_dimension_keys(
+            spark, config, "customers", "customer_id", batch_date
+        ).withColumn("_cust_exists", F.lit(True))
+        valid_products = _load_valid_dimension_keys(
+            spark, config, "products", "product_id", batch_date
+        ).withColumn("_prod_exists", F.lit(True))
+
+        checked = (
+            deduped.join(valid_customers, on="customer_id", how="left")
+            .join(valid_products, on="product_id", how="left")
+            .withColumn(
+                "error_reason",
+                F.concat_ws(
+                    "; ",
+                    F.when(F.col("_cust_exists").isNull(), F.lit("ORPHANED_CUSTOMER_ID")),
+                    F.when(F.col("_prod_exists").isNull(), F.lit("ORPHANED_PRODUCT_ID")),
+                ),
+            )
+        )
+
+        quarantine_stage2 = checked.filter(F.length(F.col("error_reason")) > 0).select(
+            *quarantine_cols
+        )
+        quarantine_df = quarantine_stage1.unionByName(quarantine_stage2)
+
+        silver_candidates = checked.filter(F.length(F.col("error_reason")) == 0)
+        silver_df = _project_schema(silver_candidates, ORDERS_SILVER_SCHEMA)
+
+        silver_count, quarantine_count = _write_silver_and_quarantine(
+            spark, config, silver_df, quarantine_df, "orders", batch_date
+        )
+        return SilverEntityMetrics(
+            bronze_rows=bronze_count,
+            silver_rows=silver_count,
+            quarantine_rows=quarantine_count,
+            dedup_dropped_rows=max(valid_before_dedup - after_dedup_count, 0),
+        )
+    finally:
+        flagged_stage1.unpersist()
+        if deduped is not None:
+            deduped.unpersist()
 
 
 def run_silver(
