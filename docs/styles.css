@@ -340,3 +340,40 @@ tbody tr:hover {
     transform: rotate(90deg);
   }
 }
+
+/* High-craft transitions & micro-interactions */
+@keyframes uiCardHandoff {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes uiShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.kpi-card, .card, .panel, .chart-card, .metric-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
+  animation: uiCardHandoff 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kpi-card:hover, .card:hover, .chart-card:hover, .metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(56, 189, 248, 0.22);
+}
+button, .btn, .btn-github, .filter-btn, .tab-btn, a[class*="btn"] {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+button:active, .btn:active, .btn-github:active, .filter-btn:active, .tab-btn:active {
+  transform: scale(0.95);
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(148,163,184,0.08) 25%, rgba(148,163,184,0.18) 50%, rgba(148,163,184,0.08) 75%);
+  background-size: 200% 100%;
+  animation: uiShimmer 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card, .card, .panel, .chart-card, .metric-card, .skeleton,
+  button, .btn, .btn-github, .filter-btn, .tab-btn, a[class*="btn"] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
