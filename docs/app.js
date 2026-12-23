@@ -231,3 +231,35 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* Interactive micro-interactions (velocity tilt + magnetic buttons) */
+(function () {
+  if (typeof window === "undefined") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest?.(".kpi-card, .card, .chart-card, .metric-card");
+    if (card) {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg) translateY(-2px)`;
+    }
+    const btn = e.target.closest?.(".btn-github, .btn-primary");
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.14;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.14;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    }
+  });
+  document.addEventListener("pointerout", (e) => {
+    const card = e.target.closest?.(".kpi-card, .card, .chart-card, .metric-card");
+    if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+      card.style.transform = "";
+    }
+    const btn = e.target.closest?.(".btn-github, .btn-primary");
+    if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
+      btn.style.transform = "";
+    }
+  });
+})();
